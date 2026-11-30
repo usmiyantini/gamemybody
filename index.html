@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY BODY – Point and Match! | Bahasa Inggris Kelas 3 SD</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BASE STYLES (100% Offline, Kid-Friendly Palette)
+       ========================================================================= */
+    :root {
+      --sky-light: #e0f4ff;
+      --sky-mid: #38bdf8;
+      --sky-dark: #0284c7;
+      --yellow-light: #fef9c3;
+      --yellow-mid: #facc15;
+      --yellow-dark: #ca8a04;
+      --green-light: #dcfce7;
+      --green-mid: #22c55e;
+      --green-dark: #15803d;
+      --orange-light: #ffedd5;
+      --orange-mid: #fb923c;
+      --orange-dark: #ea580c;
+      --red-light: #fee2e2;
+      --red-mid: #ef4444;
+      --red-dark: #b91c1c;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --white: #ffffff;
+      --shadow-soft: 0 10px 25px rgba(2, 132, 199, 0.14);
+      --shadow-card: 0 5px 0 rgba(0, 0, 0, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-main: "Fredoka", "Nunito", "Comic Sans MS", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-main);
+      color: var(--ink);
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 48%, #fef9c3 100%);
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Decorative floating clouds background */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      filter: drop-shadow(0 6px 12px rgba(56, 189, 248, 0.15));
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 140px;
+      height: 46px;
+      top: 6%;
+      left: 4%;
+      animation: floatCloud 18s ease-in-out infinite alternate;
+    }
+    .cloud-1::before { width: 62px; height: 62px; top: -28px; left: 22px; }
+    .cloud-1::after { width: 46px; height: 46px; top: -18px; right: 22px; }
+
+    .cloud-2 {
+      width: 170px;
+      height: 52px;
+      top: 12%;
+      right: 5%;
+      animation: floatCloud 22s ease-in-out infinite alternate-reverse;
+    }
+    .cloud-2::before { width: 74px; height: 74px; top: -34px; left: 28px; }
+    .cloud-2::after { width: 54px; height: 54px; top: -22px; right: 24px; }
+
+    .cloud-3 {
+      width: 120px;
+      height: 40px;
+      bottom: 8%;
+      left: 8%;
+      opacity: 0.65;
+      animation: floatCloud 20s ease-in-out infinite alternate;
+    }
+    .cloud-3::before { width: 52px; height: 52px; top: -24px; left: 18px; }
+    .cloud-3::after { width: 38px; height: 38px; top: -14px; right: 18px; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0px); }
+      to { transform: translateX(28px); }
+    }
+
+    /* =========================================================================
+       2. APP SHELL & SCREEN MANAGEMENT
+       ========================================================================= */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeSlideIn 0.4s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       3. PLAYFUL BUTTONS
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-main);
+      font-weight: 800;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      text-decoration: none;
+      line-height: 1.1;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      color: var(--white);
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      padding: 16px 36px;
+      box-shadow: 0 7px 0 #c2410c, 0 12px 24px rgba(234, 88, 12, 0.35);
+    }
+
+    .btn-primary:active {
+      box-shadow: 0 2px 0 #c2410c, 0 5px 12px rgba(234, 88, 12, 0.25);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      color: var(--white);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      padding: 13px 28px;
+      box-shadow: 0 6px 0 #15803d, 0 10px 20px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-green:active {
+      box-shadow: 0 2px 0 #15803d;
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: var(--white);
+      font-size: 0.98rem;
+      padding: 10px 18px;
+      box-shadow: 0 4px 0 #0369a1;
+    }
+
+    .btn-sky:active {
+      box-shadow: 0 1px 0 #0369a1;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+      color: #713f12;
+      font-size: 0.98rem;
+      padding: 10px 18px;
+      box-shadow: 0 4px 0 #ca8a04;
+    }
+
+    .btn-yellow:active {
+      box-shadow: 0 1px 0 #ca8a04;
+    }
+
+    /* =========================================================================
+       4. START SCREEN (HALAMAN PEMBUKA)
+       ========================================================================= */
+    .start-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 5px solid var(--white);
+      border-radius: 32px;
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.18);
+      padding: clamp(22px, 4vw, 38px);
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .subject-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow-light);
+      color: #92400e;
+      border: 2px solid var(--yellow-mid);
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+      margin-bottom: 14px;
+    }
+
+    .game-title {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--sky-dark);
+      text-shadow: 0 4px 0 #bae6fd;
+      line-height: 1.05;
+    }
+
+    .game-subtitle {
+      font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+      font-weight: 800;
+      color: var(--orange-dark);
+      margin-top: 6px;
+      margin-bottom: 22px;
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 26px;
+      text-align: left;
+    }
+
+    .hero-preview {
+      background: linear-gradient(180deg, #e0f2fe 0%, #dcfce7 100%);
+      border: 4px solid #7dd3fc;
+      border-radius: 26px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-preview svg {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+    }
+
+    .guide-box {
+      background: #f0f9ff;
+      border: 3px dashed #38bdf8;
+      border-radius: 22px;
+      padding: 18px 20px;
+    }
+
+    .guide-box h2 {
+      font-size: 1.2rem;
+      color: var(--sky-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .guide-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange-mid);
+      color: var(--white);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 0 var(--orange-dark);
+    }
+
+    .pulse-btn {
+      animation: gentlePulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* =========================================================================
+       5. GAME SCREEN HUD (TOP BAR)
+       ========================================================================= */
+    .hud-bar {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid var(--white);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--yellow-mid), var(--orange-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: 0 3px 0 var(--orange-dark);
+    }
+
+    .hud-title-wrap h1 {
+      font-size: 1.15rem;
+      color: var(--sky-dark);
+      line-height: 1.1;
+    }
+
+    .hud-title-wrap span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--orange-dark);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .stat-score {
+      background: var(--yellow-light);
+      border: 2px solid var(--yellow-mid);
+      color: #854d0e;
+    }
+
+    .stat-progress {
+      background: var(--green-light);
+      border: 2px solid var(--green-mid);
+      color: var(--green-dark);
+      min-width: 205px;
+    }
+
+    .progress-track {
+      width: 72px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #86efac;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4ade80, #16a34a);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      padding: 9px 14px;
+      font-size: 0.92rem;
+    }
+
+    .score-pop {
+      animation: popScale 0.42s ease;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    /* =========================================================================
+       6. MAIN GAME WORKSPACE (DIAGRAM + WORD BANK)
+       ========================================================================= */
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(250px, 0.95fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .board-panel,
+    .words-panel {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid var(--white);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      padding: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.08rem;
+      color: var(--sky-dark);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-hint {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Interactive SVG Stage with exact-percentage HTML Drop Zones */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 800 / 600;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f0f9ff 62%, #e0f2fe 100%);
+      border: 3px solid #bae6fd;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .body-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* SVG pointer lines styling */
+    .leader-halo {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.9;
+    }
+
+    .leader-line {
+      fill: none;
+      stroke: #f97316;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 7 5;
+      transition: stroke 0.3s ease, stroke-dasharray 0.3s ease;
+    }
+
+    .leader-dot {
+      fill: #f97316;
+      stroke: #ffffff;
+      stroke-width: 2.5;
+      transition: fill 0.3s ease, r 0.3s ease;
+    }
+
+    .leader-group.matched .leader-line {
+      stroke: #16a34a;
+      stroke-dasharray: none;
+      stroke-width: 3.6;
+    }
+
+    .leader-group.matched .leader-dot {
+      fill: #16a34a;
+    }
+
+    .leader-group.active-hover .leader-line {
+      stroke: #0284c7;
+      stroke-width: 4;
+    }
+
+    .leader-group.active-hover .leader-dot {
+      fill: #0284c7;
+    }
+
+    /* Drop Zones positioned cleanly at the ends of all 10 leader lines */
+    .drop-zone {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 19.5%;
+      height: 8.6%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2.5px dashed #38bdf8;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: clamp(10px, 1.45vw, 16px);
+      color: #64748b;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.12);
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      z-index: 4;
+      padding: 2px 5px;
+      text-align: center;
+    }
+
+    .drop-zone .dz-placeholder {
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+
+    .drop-zone.is-over {
+      background: #fef9c3;
+      border: 3px solid #f59e0b;
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.35);
+      z-index: 8;
+    }
+
+    .drop-zone.matched {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border: 2.5px solid #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #16a34a;
+      cursor: default;
+    }
+
+    .drop-zone.wrong {
+      background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%);
+      border: 3px solid #ef4444;
+      color: #991b1b;
+      animation: shakeZone 0.42s ease;
+      z-index: 9;
+    }
+
+    .dz-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.05em;
+      line-height: 1;
+    }
+
+    @keyframes shakeZone {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      20% { transform: translate(-50%, -50%) translateX(-7px); }
+      40% { transform: translate(-50%, -50%) translateX(7px); }
+      60% { transform: translate(-50%, -50%) translateX(-5px); }
+      80% { transform: translate(-50%, -50%) translateX(5px); }
+    }
+
+    /* =========================================================================
+       7. WORD BANK (KARTU KATA DRAG & DROP)
+       ========================================================================= */
+    .words-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .word-bank {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 6px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .word-card {
+      position: relative;
+      padding: 13px 10px;
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      font-weight: 900;
+      font-size: clamp(1rem, 1.6vw, 1.22rem);
+      text-align: center;
+      color: var(--white);
+      cursor: grab;
+      touch-action: none; /* Essential for smooth mobile pointer drag */
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .word-card:hover:not(.used) {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .word-card.selected {
+      outline: 4px solid #facc15;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.35);
+    }
+
+    .word-card.dragging-source {
+      opacity: 0.35;
+      transform: scale(0.95);
+    }
+
+    .word-card.used {
+      background: #e2e8f0 !important;
+      color: #94a3b8 !important;
+      box-shadow: none !important;
+      border-color: #cbd5e1 !important;
+      cursor: not-allowed;
+      text-decoration: line-through;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    /* Vibrant kid-friendly card color themes */
+    .theme-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 5px 0 #0369a1;
+    }
+    .theme-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      box-shadow: 0 5px 0 #c2410c;
+    }
+    .theme-green {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      box-shadow: 0 5px 0 #15803d;
+    }
+    .theme-yellow {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #713f12;
+      box-shadow: 0 5px 0 #a16207;
+    }
+
+    /* Floating ghost card while dragging */
+    .drag-ghost {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) rotate(-3deg) scale(1.08);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.25) !important;
+      min-width: 120px;
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      background: var(--yellow-light);
+      border: 2px solid var(--yellow-mid);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #854d0e;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       8. FEEDBACK BANNER & SPARKLE PARTICLES
+       ========================================================================= */
+    .feedback-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      border: 4px solid var(--white);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 900;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .feedback-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .feedback-toast.success {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: var(--white);
+    }
+
+    .feedback-toast.error {
+      background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+      color: var(--white);
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1100;
+      font-size: 22px;
+      animation: burstFly 0.85s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
+      }
+    }
+
+    /* =========================================================================
+       9. END SCREEN (HALAMAN AKHIR) & HELP MODAL
+       ========================================================================= */
+    .end-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 5px solid var(--white);
+      border-radius: 32px;
+      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22);
+      padding: clamp(24px, 4vw, 40px);
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .trophy-wrap {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #fde047 65%, #facc15 100%);
+      border: 5px solid var(--white);
+      box-shadow: 0 12px 28px rgba(234, 179, 8, 0.4);
+      margin-bottom: 14px;
+      animation: trophyBounce 1.4s ease-in-out infinite;
+    }
+
+    @keyframes trophyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
+    .end-title {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      color: var(--green-dark);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .end-motivation {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--ink-soft);
+      font-weight: 700;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .result-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .result-box {
+      border-radius: 22px;
+      padding: 16px;
+      border: 3px solid transparent;
+    }
+
+    .result-box.score-box {
+      background: var(--yellow-light);
+      border-color: var(--yellow-mid);
+      color: #854d0e;
+    }
+
+    .result-box.correct-box {
+      background: var(--green-light);
+      border-color: var(--green-mid);
+      color: var(--green-dark);
+    }
+
+    .result-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .result-value {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .end-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: 26px;
+      border: 4px solid #7dd3fc;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-card h3 {
+      font-size: 1.35rem;
+      color: var(--sky-dark);
+      margin-bottom: 14px;
+    }
+
+    .modal-footer {
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    /* =========================================================================
+       10. RESPONSIVE BREAKPOINTS (LAPTOP, TABLET, HP)
+       ========================================================================= */
+    @media (max-width: 920px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .word-bank {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .drop-zone {
+        font-size: clamp(10px, 2.1vw, 15px);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .start-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hud-bar {
+        justify-content: center;
+        padding: 10px 12px;
+      }
+
+      .hud-stats {
+        justify-content: center;
+      }
+
+      .word-bank {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .word-card {
+        padding: 11px 8px;
+        font-size: 1.02rem;
+      }
+
+      .drop-zone {
+        width: 21%;
+        height: 9.2%;
+        border-radius: 9px;
+        font-size: clamp(9px, 2.5vw, 13px);
+        padding: 1px 3px;
+      }
+
+      .result-boxes {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Sky Background -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- Feedback Toast (Correct / Wrong) -->
+  <div id="feedbackToast" class="feedback-toast" role="status" aria-live="polite">
+    <span id="toastIcon">🏆</span>
+    <span id="toastText">Excellent!</span>
+  </div>
+
+  <main class="app-container">
+    <!-- =======================================================================
+         SCREEN 1: HALAMAN PEMBUKA (START SCREEN)
+         ======================================================================= -->
+    <section id="startScreen" class="screen active" aria-label="Halaman Pembuka">
+      <div class="start-card">
+        <div class="subject-pill">📘 Bahasa Inggris • Kelas 3 SD (Fase B) • Parts of the Body</div>
+        <h1 class="game-title">MY BODY</h1>
+        <p class="game-subtitle">Point and Match!</p>
+
+        <div class="start-grid">
+          <!-- Friendly Kid Preview Illustration (Inline SVG) -->
+          <div class="hero-preview" aria-hidden="true">
+            <svg viewBox="0 0 220 270" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft ground shadow -->
+              <ellipse cx="110" cy="252" rx="54" ry="10" fill="#bae6fd" />
+              <!-- Legs -->
+              <rect x="86" y="182" width="17" height="52" rx="8" fill="#ffd2a6" />
+              <rect x="117" y="182" width="17" height="52" rx="8" fill="#ffd2a6" />
+              <!-- Socks -->
+              <rect x="86" y="218" width="17" height="14" rx="4" fill="#ffffff" />
+              <rect x="117" y="218" width="17" height="14" rx="4" fill="#ffffff" />
+              <!-- Shoes -->
+              <rect x="78" y="230" width="28" height="15" rx="7" fill="#f97316" />
+              <rect x="114" y="230" width="28" height="15" rx="7" fill="#f97316" />
+              <rect x="78" y="241" width="28" height="5" rx="2.5" fill="#ffffff" />
+              <rect x="114" y="241" width="28" height="5" rx="2.5" fill="#ffffff" />
+              <!-- Shorts -->
+              <path d="M78 164 H142 L146 196 H115 L110 183 L105 196 H74 Z" fill="#0284c7" />
+              <!-- Waving Arms -->
+              <path d="M78 118 Q52 132 42 152" stroke="#ffd2a6" stroke-width="15" stroke-linecap="round" fill="none" />
+              <circle cx="40" cy="155" r="9" fill="#ffd2a6" />
+              <path d="M142 118 Q170 105 182 82" stroke="#ffd2a6" stroke-width="15" stroke-linecap="round" fill="none" />
+              <circle cx="184" cy="78" r="9" fill="#ffd2a6" />
+              <!-- T-Shirt -->
+              <rect x="74" y="106" width="72" height="64" rx="18" fill="#facc15" />
+              <path d="M74 114 L56 128 L66 142 L82 132 Z" fill="#facc15" />
+              <path d="M146 114 L164 102 L171 118 L148 130 Z" fill="#facc15" />
+              <!-- Star on shirt -->
+              <polygon points="110,124 114,134 125,134 116,141 119,151 110,145 101,151 104,141 95,134 106,134" fill="#fb923c" />
+              <!-- Neck -->
+              <rect x="100" y="94" width="20" height="16" rx="7" fill="#f5be8e" />
+              <!-- Ears -->
+              <circle cx="67" cy="66" r="10" fill="#ffd2a6" />
+              <circle cx="153" cy="66" r="10" fill="#ffd2a6" />
+              <!-- Head -->
+              <circle cx="110" cy="64" r="42" fill="#ffd2a6" />
+              <!-- Hair -->
+              <path d="M68 58 C68 24 94 18 110 18 C132 18 152 28 152 58 C144 42 126 36 108 38 C90 40 76 46 68 58 Z" fill="#6d4c41" />
+              <!-- Eyebrows -->
+              <path d="M88 50 Q96 45 103 49" stroke="#5d4037" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M117 49 Q124 45 132 50" stroke="#5d4037" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <!-- Eyes -->
+              <circle cx="96" cy="62" r="5.5" fill="#1e293b" />
+              <circle cx="124" cy="62" r="5.5" fill="#1e293b" />
+              <circle cx="98" cy="60" r="2" fill="#ffffff" />
+              <circle cx="126" cy="60" r="2" fill="#ffffff" />
+              <!-- Cheeks -->
+              <ellipse cx="83" cy="73" rx="6.5" ry="4" fill="#fda4af" opacity="0.65" />
+              <ellipse cx="137" cy="73" rx="6.5" ry="4" fill="#fda4af" opacity="0.65" />
+              <!-- Nose -->
+              <path d="M108 69 Q110 73 113 69" stroke="#d9915b" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <!-- Happy Mouth -->
+              <path d="M97 79 Q110 92 123 79 Z" fill="#ef4444" />
+              <path d="M102 85 Q110 90 118 85" stroke="#fca5a5" stroke-width="3" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+
+          <!-- Simple Bahasa Indonesia Instructions -->
+          <div class="guide-box">
+            <h2>🎯 Cara Bermain</h2>
+            <ul class="guide-list">
+              <li>
+                <span class="step-num">1</span>
+                <span>Amati <strong>10 garis penunjuk</strong> yang mengarah ke bagian tubuh anak pada gambar.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span><strong>Tarik (drag)</strong> kartu kata Bahasa Inggris, lalu <strong>lepaskan (drop)</strong> ke kotak jawaban yang tepat.</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span>Setiap jawaban benar mendapat <strong>+10 poin</strong> dan bintang berkilau! Jika salah, ayo coba lagi sampai benar.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <button id="startBtn" class="btn btn-primary pulse-btn" type="button">
+          ▶ MULAI BERMAIN
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 2: HALAMAN PERMAINAN UTAMA (MAIN GAME SCREEN)
+         ======================================================================= -->
+    <section id="gameScreen" class="screen" aria-label="Area Permainan">
+      <!-- Top HUD -->
+      <header class="hud-bar">
+        <div class="hud-brand">
+          <div class="hud-logo" aria-hidden="true">🧒</div>
+          <div class="hud-title-wrap">
+            <h1>MY BODY</h1>
+            <span>Point and Match!</span>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div id="scorePill" class="stat-pill stat-score">
+            ⭐ Skor: <span id="scoreValue">0</span>
+          </div>
+          <div class="stat-pill stat-progress">
+            <span>✅ <strong id="progressText">0/10</strong> bagian tubuh</span>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="soundToggleBtn" class="btn btn-yellow icon-btn" type="button" title="Suara On/Off">
+            🔊 Suara
+          </button>
+          <button id="helpBtn" class="btn btn-sky icon-btn" type="button" title="Petunjuk Permainan">
+            ❓ Petunjuk
+          </button>
+          <button id="restartBtn" class="btn btn-green icon-btn" type="button" title="Ulangi Permainan">
+            🔄 Ulangi
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace: Left/Center = Body Diagram, Right = Shuffled Word Cards -->
+      <div class="game-layout">
+        <!-- Diagram Panel -->
+        <div class="board-panel">
+          <div class="panel-header">
+            <h2>🧍 Kenali Bagian Tubuh</h2>
+            <span class="panel-hint">Letakkan kartu di kotak biru</span>
+          </div>
+
+          <div id="stageWrapper" class="stage-wrapper">
+            <!-- Inline SVG: Proportional Full-Body Kid + 10 Accurate Pointer Lines -->
+            <svg class="body-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi tubuh anak laki-laki berdiri menghadap ke depan dengan 10 garis penunjuk bagian tubuh">
+              <defs>
+                <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fde047" />
+                  <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+                <linearGradient id="shortGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#0284c7" />
+                </linearGradient>
+                <linearGradient id="shoeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fb923c" />
+                  <stop offset="100%" stop-color="#ea580c" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle Floor Oval -->
+              <ellipse cx="400" cy="548" rx="92" ry="15" fill="#bae6fd" opacity="0.7" />
+
+              <!-- ================= FULL-BODY CHILD ILLUSTRATION ================= -->
+              <g id="childCharacter">
+                <!-- LEGS (Left & Right) -->
+                <rect x="357" y="382" width="30" height="128" rx="14" fill="#ffd2a6" stroke="#e5a978" stroke-width="2" />
+                <rect x="413" y="382" width="30" height="128" rx="14" fill="#ffd2a6" stroke="#e5a978" stroke-width="2" />
+
+                <!-- Knees gentle accent -->
+                <path d="M366 436 Q372 440 378 436" stroke="#e5a978" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <path d="M422 436 Q428 440 434 436" stroke="#e5a978" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+                <!-- Socks -->
+                <rect x="357" y="482" width="30" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                <rect x="413" y="482" width="30" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                <line x1="358" y1="491" x2="386" y2="491" stroke="#38bdf8" stroke-width="3" />
+                <line x1="414" y1="491" x2="442" y2="491" stroke="#38bdf8" stroke-width="3" />
+
+                <!-- FEET / SHOES -->
+                <g id="leftFoot">
+                  <path d="M342 528 C342 511 356 506 376 506 C386 506 391 512 391 526 L391 536 L342 536 Z" fill="url(#shoeGrad)" stroke="#c2410c" stroke-width="2" />
+                  <rect x="340" y="532" width="53" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                  <line x1="360" y1="516" x2="372" y2="516" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="357" y1="522" x2="369" y2="522" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+                <g id="rightFoot">
+                  <path d="M458 528 C458 511 444 506 424 506 C414 506 409 512 409 526 L409 536 L458 536 Z" fill="url(#shoeGrad)" stroke="#c2410c" stroke-width="2" />
+                  <rect x="407" y="532" width="53" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                  <line x1="428" y1="516" x2="440" y2="516" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="431" y1="522" x2="443" y2="522" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+
+                <!-- SHORTS -->
+                <path d="M346 332 H454 L460 398 C460 403 456 407 451 407 H409 L400 382 L391 407 H349 C344 407 340 403 340 398 Z" fill="url(#shortGrad)" stroke="#0369a1" stroke-width="2.5" />
+                <!-- Shorts pocket detail -->
+                <path d="M350 352 Q364 354 366 370" stroke="#7dd3fc" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M450 352 Q436 354 434 370" stroke="#7dd3fc" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+                <!-- ARMS (Left & Right - slightly outward so Arm & Hand are unmistakable) -->
+                <!-- Viewer's Left Arm -->
+                <path d="M342 222 L288 318" stroke="#e5a978" stroke-width="30" stroke-linecap="round" fill="none" />
+                <path d="M342 222 L288 318" stroke="#ffd2a6" stroke-width="26" stroke-linecap="round" fill="none" />
+                <!-- Viewer's Left Hand with friendly fingers -->
+                <g transform="translate(274, 336) rotate(24)">
+                  <ellipse cx="0" cy="0" rx="15" ry="16" fill="#ffd2a6" stroke="#e5a978" stroke-width="2" />
+                  <rect x="-15" y="-2" width="7" height="16" rx="3.5" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" transform="rotate(28 -12 4)" />
+                  <rect x="-8" y="8" width="6.5" height="15" rx="3.2" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" />
+                  <rect x="-1" y="9" width="6.5" height="16" rx="3.2" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" />
+                  <rect x="6" y="7" width="6.5" height="14" rx="3.2" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" />
+                </g>
+
+                <!-- Viewer's Right Arm -->
+                <path d="M458 222 L512 318" stroke="#e5a978" stroke-width="30" stroke-linecap="round" fill="none" />
+                <path d="M458 222 L512 318" stroke="#ffd2a6" stroke-width="26" stroke-linecap="round" fill="none" />
+                <!-- Viewer's Right Hand -->
+                <g transform="translate(526, 336) rotate(-24)">
+                  <ellipse cx="0" cy="0" rx="15" ry="16" fill="#ffd2a6" stroke="#e5a978" stroke-width="2" />
+                  <rect x="8" y="-2" width="7" height="16" rx="3.5" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" transform="rotate(-28 12 4)" />
+                  <rect x="1.5" y="8" width="6.5" height="15" rx="3.2" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" />
+                  <rect x="-5.5" y="9" width="6.5" height="16" rx="3.2" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" />
+                  <rect x="-12.5" y="7" width="6.5" height="14" rx="3.2" fill="#ffd2a6" stroke="#e5a978" stroke-width="1.5" />
+                </g>
+
+                <!-- T-SHIRT TORSO & SLEEVES -->
+                <!-- Sleeves -->
+                <path d="M350 202 L308 242 L332 264 L362 238 Z" fill="url(#shirtGrad)" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M450 202 L492 242 L468 264 L438 238 Z" fill="url(#shirtGrad)" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round" />
+                <!-- Main shirt -->
+                <rect x="342" y="198" width="116" height="142" rx="26" fill="url(#shirtGrad)" stroke="#ca8a04" stroke-width="2.5" />
+                <!-- Shirt decorative green stripe & happy star -->
+                <rect x="344" y="294" width="112" height="16" fill="#4ade80" opacity="0.85" />
+                <polygon points="400,232 406,248 423,248 409,258 414,274 400,264 386,274 391,258 377,248 394,248" fill="#fb923c" stroke="#ea580c" stroke-width="1.5" />
+                <!-- Collar -->
+                <path d="M376 198 Q400 220 424 198" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round" />
+
+                <!-- NECK -->
+                <rect x="384" y="176" width="32" height="28" rx="12" fill="#f3be90" stroke="#e5a978" stroke-width="2" />
+
+                <!-- EARS -->
+                <ellipse cx="340" cy="134" rx="12" ry="16" fill="#ffd2a6" stroke="#e5a978" stroke-width="2.2" />
+                <path d="M337 128 Q333 134 338 140" stroke="#d9915b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                <ellipse cx="460" cy="134" rx="12" ry="16" fill="#ffd2a6" stroke="#e5a978" stroke-width="2.2" />
+                <path d="M463 128 Q467 134 462 140" stroke="#d9915b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+
+                <!-- HEAD -->
+                <ellipse cx="400" cy="126" rx="58" ry="62" fill="#ffd2a6" stroke="#e5a978" stroke-width="2.5" />
+
+                <!-- HAIR -->
+                <path d="M342 116 C340 72 368 54 400 54 C434 54 460 72 458 116 C446 94 426 84 402 86 C378 88 356 96 342 116 Z" fill="#6d4c41" stroke="#4e342e" stroke-width="2" />
+                <!-- Playful hair tuft -->
+                <path d="M392 56 Q404 42 418 56 Q408 58 398 62 Z" fill="#6d4c41" />
+                <path d="M368 74 Q396 64 428 74" stroke="#8d6e63" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6" />
+
+                <!-- EYEBROWS (Clearly visible above eyes) -->
+                <path d="M365 107 Q377 99 389 105" stroke="#4e342e" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                <path d="M411 105 Q423 99 435 107" stroke="#4e342e" stroke-width="4.5" stroke-linecap="round" fill="none" />
+
+                <!-- EYES (Friendly, bright, clear) -->
+                <g id="eyes">
+                  <ellipse cx="377" cy="127" rx="10" ry="11" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                  <circle cx="378" cy="128" r="6" fill="#1e293b" />
+                  <circle cx="380" cy="125" r="2.3" fill="#ffffff" />
+
+                  <ellipse cx="423" cy="127" rx="10" ry="11" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                  <circle cx="422" cy="128" r="6" fill="#1e293b" />
+                  <circle cx="424" cy="125" r="2.3" fill="#ffffff" />
+                </g>
+
+                <!-- ROSY CHEEKS -->
+                <ellipse cx="362" cy="146" rx="9" ry="5.5" fill="#fda4af" opacity="0.6" />
+                <ellipse cx="438" cy="146" rx="9" ry="5.5" fill="#fda4af" opacity="0.6" />
+
+                <!-- NOSE -->
+                <path d="M396 141 Q400 150 405 141" stroke="#cf824b" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+                <!-- MOUTH (Warm happy smile) -->
+                <path d="M382 158 Q400 178 418 158 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M387 160 Q400 164 413 160" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                <path d="M392 169 Q400 174 408 169" stroke="#fca5a5" stroke-width="3" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- ================= 10 ACCURATE POINTER LINES ================= -->
+              <!-- LEFT SIDE (5): Head, Ear, Arm, Hand, Leg -->
+              <g id="leader-head" class="leader-group">
+                <polyline class="leader-halo" points="172,68 372,68" />
+                <polyline class="leader-line" points="172,68 372,68" />
+                <circle class="leader-dot" cx="372" cy="68" r="6" />
+              </g>
+
+              <g id="leader-ear" class="leader-group">
+                <polyline class="leader-halo" points="172,162 252,162 338,134" />
+                <polyline class="leader-line" points="172,162 252,162 338,134" />
+                <circle class="leader-dot" cx="338" cy="134" r="6" />
+              </g>
+
+              <g id="leader-arm" class="leader-group">
+                <polyline class="leader-halo" points="172,262 311,274" />
+                <polyline class="leader-line" points="172,262 311,274" />
+                <circle class="leader-dot" cx="311" cy="274" r="6" />
+              </g>
+
+              <g id="leader-hand" class="leader-group">
+                <polyline class="leader-halo" points="172,362 222,362 272,338" />
+                <polyline class="leader-line" points="172,362 222,362 272,338" />
+                <circle class="leader-dot" cx="272" cy="338" r="6" />
+              </g>
+
+              <g id="leader-leg" class="leader-group">
+                <polyline class="leader-halo" points="172,468 270,468 369,446" />
+                <polyline class="leader-line" points="172,468 270,468 369,446" />
+                <circle class="leader-dot" cx="369" cy="446" r="6" />
+              </g>
+
+              <!-- RIGHT SIDE (5): Eyebrow, Eye, Nose, Mouth, Foot -->
+              <g id="leader-eyebrow" class="leader-group">
+                <polyline class="leader-halo" points="628,62 518,62 426,103" />
+                <polyline class="leader-line" points="628,62 518,62 426,103" />
+                <circle class="leader-dot" cx="426" cy="103" r="6" />
+              </g>
+
+              <g id="leader-eye" class="leader-group">
+                <polyline class="leader-halo" points="628,138 524,138 431,127" />
+                <polyline class="leader-line" points="628,138 524,138 431,127" />
+                <circle class="leader-dot" cx="431" cy="127" r="6" />
+              </g>
+
+              <g id="leader-nose" class="leader-group">
+                <polyline class="leader-halo" points="628,214 548,214 405,146" />
+                <polyline class="leader-line" points="628,214 548,214 405,146" />
+                <circle class="leader-dot" cx="405" cy="146" r="6" />
+              </g>
+
+              <g id="leader-mouth" class="leader-group">
+                <polyline class="leader-halo" points="628,290 558,290 415,166" />
+                <polyline class="leader-line" points="628,290 558,290 415,166" />
+                <circle class="leader-dot" cx="415" cy="166" r="6" />
+              </g>
+
+              <g id="leader-foot" class="leader-group">
+                <polyline class="leader-halo" points="628,506 530,506 438,524" />
+                <polyline class="leader-line" points="628,506 530,506 438,524" />
+                <circle class="leader-dot" cx="438" cy="524" r="6" />
+              </g>
+            </svg>
+
+            <!-- 10 Drop Zones (Synchronized Percentage Coordinates with SVG Leader Lines) -->
+            <!-- LEFT SIDE -->
+            <div class="drop-zone" data-part="head" style="left: 11.8%; top: 11.3%;" aria-label="Kotak jawaban bagian tubuh 1">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="ear" style="left: 11.8%; top: 27.0%;" aria-label="Kotak jawaban bagian tubuh 2">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="arm" style="left: 11.8%; top: 43.7%;" aria-label="Kotak jawaban bagian tubuh 3">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="hand" style="left: 11.8%; top: 60.3%;" aria-label="Kotak jawaban bagian tubuh 4">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="leg" style="left: 11.8%; top: 78.0%;" aria-label="Kotak jawaban bagian tubuh 5">
+              <span class="dz-placeholder">?</span>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="drop-zone" data-part="eyebrow" style="left: 88.2%; top: 10.3%;" aria-label="Kotak jawaban bagian tubuh 6">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="eye" style="left: 88.2%; top: 23.0%;" aria-label="Kotak jawaban bagian tubuh 7">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="nose" style="left: 88.2%; top: 35.7%;" aria-label="Kotak jawaban bagian tubuh 8">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="mouth" style="left: 88.2%; top: 48.3%;" aria-label="Kotak jawaban bagian tubuh 9">
+              <span class="dz-placeholder">?</span>
+            </div>
+            <div class="drop-zone" data-part="foot" style="left: 88.2%; top: 84.3%;" aria-label="Kotak jawaban bagian tubuh 10">
+              <span class="dz-placeholder">?</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Word Bank Panel -->
+        <aside class="words-panel" aria-label="Daftar Kartu Kata">
+          <div class="panel-header">
+            <h2>🏷️ Kartu Kata</h2>
+            <span class="panel-hint">Tarik &amp; Lepas</span>
+          </div>
+
+          <div id="wordBank" class="word-bank">
+            <!-- 10 shuffled English vocabulary cards rendered by JavaScript -->
+          </div>
+
+          <div class="tip-box">
+            <span>💡</span>
+            <span>Tips: Tarik kartu ke kotak jawaban, atau <strong>ketuk kartu</strong> lalu <strong>ketuk kotaknya</strong>!</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 3: HALAMAN AKHIR (END / VICTORY SCREEN)
+         ======================================================================= -->
+    <section id="endScreen" class="screen" aria-label="Halaman Akhir">
+      <div class="end-card">
+        <div class="trophy-wrap" aria-hidden="true">
+          <!-- Gold Trophy Inline SVG -->
+          <svg viewBox="0 0 120 120" width="82" height="82" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 24 H88 V48 C88 68 74 82 60 82 C46 82 32 68 32 48 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3.5" />
+            <path d="M32 32 H18 C18 52 24 62 37 62" fill="none" stroke="#d97706" stroke-width="6" stroke-linecap="round" />
+            <path d="M88 32 H102 C102 52 96 62 83 62" fill="none" stroke="#d97706" stroke-width="6" stroke-linecap="round" />
+            <rect x="52" y="80" width="16" height="16" fill="#d97706" />
+            <rect x="36" y="94" width="48" height="12" rx="6" fill="#b45309" />
+            <polygon points="60,34 64,45 76,45 66,52 70,63 60,56 50,63 54,52 44,45 56,45" fill="#fef08a" />
+          </svg>
+        </div>
+
+        <h2 class="end-title">🎉 Amazing! Luar Biasa!</h2>
+        <p id="motivationText" class="end-motivation">
+          Hebat sekali! Kamu berhasil mencocokkan semua bagian tubuh dalam Bahasa Inggris dengan benar!
+        </p>
+
+        <div class="result-boxes">
+          <div class="result-box score-box">
+            <div class="result-label">Skor Total</div>
+            <div id="finalScore" class="result-value">100</div>
+          </div>
+          <div class="result-box correct-box">
+            <div class="result-label">Jawaban Benar</div>
+            <div id="finalCorrect" class="result-value">10 / 10</div>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <button id="playAgainBtn" class="btn btn-primary" type="button">
+            🔄 ULANGI PERMAINAN
+          </button>
+          <button id="homeBtn" class="btn btn-sky" type="button">
+            🏠 BERANDA
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Modal (No alert() used anywhere) -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <h3 id="helpModalTitle">📖 Petunjuk Permainan</h3>
+      <ul class="guide-list">
+        <li>
+          <span class="step-num">1</span>
+          <span>Lihat ujung garis penunjuk pada gambar tubuh anak.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span>Tarik kartu kata Bahasa Inggris di sebelah kanan/bawah ke kotak bertanda <strong>?</strong> yang sesuai.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span>Jika benar, kotak berubah hijau berkilau dan skor bertambah <strong>10 poin</strong>.</span>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <span>Jika salah, tanda <strong>X</strong> merah akan muncul dan kartu kembali ke tempat semula agar kamu bisa mencoba lagi!</span>
+        </li>
+      </ul>
+      <div class="modal-footer">
+        <button id="closeHelpBtn" class="btn btn-green" type="button">Siap, Mengerti! 👍</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       MY BODY – Point and Match!
+       Pure Vanilla JavaScript + Web Audio API (Zero External Dependencies)
+       ========================================================================= */
+    (function () {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. VOCABULARY DATA (10 Required Parts of the Body)
+         ----------------------------------------------------------------------- */
+      const BODY_PARTS = [
+        { id: "head",    label: "Head",    theme: "theme-blue" },
+        { id: "nose",    label: "Nose",    theme: "theme-orange" },
+        { id: "eye",     label: "Eye",     theme: "theme-green" },
+        { id: "ear",     label: "Ear",     theme: "theme-yellow" },
+        { id: "mouth",   label: "Mouth",   theme: "theme-orange" },
+        { id: "arm",     label: "Arm",     theme: "theme-blue" },
+        { id: "hand",    label: "Hand",    theme: "theme-green" },
+        { id: "leg",     label: "Leg",     theme: "theme-yellow" },
+        { id: "eyebrow", label: "Eyebrow", theme: "theme-blue" },
+        { id: "foot",    label: "Foot",    theme: "theme-orange" }
+      ];
+
+      const PRAISE_PHRASES = ["Excellent!", "Great Job!", "Amazing!", "Awesome!"];
+
+      /* -----------------------------------------------------------------------
+         2. GAME STATE
+         ----------------------------------------------------------------------- */
+      const state = {
+        score: 0,
+        matchedCount: 0,
+        matchedParts: new Set(),
+        soundEnabled: true,
+        selectedWordId: null,
+        toastTimer: null,
+        drag: {
+          active: false,
+          pointerId: null,
+          wordId: null,
+          label: "",
+          sourceEl: null,
+          ghostEl: null,
+          startX: 0,
+          startY: 0,
+          moved: false,
+          hoveredZone: null
+        }
+      };
+
+      /* -----------------------------------------------------------------------
+         3. DOM REFERENCES
+         ----------------------------------------------------------------------- */
+      const startScreen = document.getElementById("startScreen");
+      const gameScreen = document.getElementById("gameScreen");
+      const endScreen = document.getElementById("endScreen");
+
+      const startBtn = document.getElementById("startBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      const homeBtn = document.getElementById("homeBtn");
+      const soundToggleBtn = document.getElementById("soundToggleBtn");
+      const helpBtn = document.getElementById("helpBtn");
+      const helpModal = document.getElementById("helpModal");
+      const closeHelpBtn = document.getElementById("closeHelpBtn");
+
+      const wordBankEl = document.getElementById("wordBank");
+      const dropZones = Array.from(document.querySelectorAll(".drop-zone"));
+      const scoreValueEl = document.getElementById("scoreValue");
+      const scorePillEl = document.getElementById("scorePill");
+      const progressTextEl = document.getElementById("progressText");
+      const progressFillEl = document.getElementById("progressFill");
+
+      const feedbackToast = document.getElementById("feedbackToast");
+      const toastIcon = document.getElementById("toastIcon");
+      const toastText = document.getElementById("toastText");
+
+      const finalScoreEl = document.getElementById("finalScore");
+      const finalCorrectEl = document.getElementById("finalCorrect");
+      const motivationTextEl = document.getElementById("motivationText");
+
+      /* -----------------------------------------------------------------------
+         4. SOUND ENGINE (Web Audio API + Optional Offline Speech Synthesis)
+         ----------------------------------------------------------------------- */
+      let audioCtx = null;
+
+      function getAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /**
+       * Plays a single musical tone via Web Audio API.
+       */
+      function playTone(freq, startOffset, duration, type, volume) {
+        const ctx = getAudioContext();
+        if (!ctx || !state.soundEnabled) return;
+
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.16, ctx.currentTime + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + startOffset);
+          osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+        } catch (err) {
+          // Gracefully ignore audio errors on restricted devices
+        }
+      }
+
+      function playPickSound() {
+        playTone(520, 0, 0.09, "triangle", 0.12);
+      }
+
+      function playCorrectSound() {
+        // Cheerful ascending C-major arpeggio
+        playTone(523.25, 0.00, 0.14, "triangle", 0.18); // C5
+        playTone(659.25, 0.09, 0.14, "triangle", 0.18); // E5
+        playTone(783.99, 0.18, 0.16, "triangle", 0.20); // G5
+        playTone(1046.50, 0.27, 0.28, "sine", 0.22);    // C6
+      }
+
+      function playWrongSound() {
+        // Gentle descending "boing / try again" tone
+        playTone(300, 0.00, 0.14, "sawtooth", 0.09);
+        playTone(230, 0.12, 0.22, "sawtooth", 0.09);
+      }
+
+      function playVictoryFanfare() {
+        const notes = [
+          { f: 523.25, t: 0.00, d: 0.14 },
+          { f: 659.25, t: 0.13, d: 0.14 },
+          { f: 783.99, t: 0.26, d: 0.14 },
+          { f: 1046.50, t: 0.39, d: 0.22 },
+          { f: 783.99, t: 0.60, d: 0.14 },
+          { f: 1046.50, t: 0.74, d: 0.45 }
+        ];
+        notes.forEach((n) => playTone(n.f, n.t, n.d, "triangle", 0.2));
+      }
+
+      /**
+       * Speaks English praise or "Try Again!" if the browser supports Web Speech API.
+       */
+      function speakPhrase(text) {
+        if (!state.soundEnabled) return;
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "en-US";
+            utter.rate = 1.0;
+            utter.pitch = 1.15;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (err) {
+          // Ignore if speech synthesis is unavailable
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         5. UTILITY HELPERS
+         ----------------------------------------------------------------------- */
+      function shuffleArray(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showScreen(targetScreen) {
+        [startScreen, gameScreen, endScreen].forEach((sec) => {
+          sec.classList.toggle("active", sec === targetScreen);
+        });
+      }
+
+      function showFeedbackToast(type, icon, message) {
+        clearTimeout(state.toastTimer);
+        feedbackToast.className = "feedback-toast " + type;
+        toastIcon.textContent = icon;
+        toastText.textContent = message;
+
+        // Force reflow for smooth re-trigger
+        void feedbackToast.offsetWidth;
+        feedbackToast.classList.add("show");
+
+        state.toastTimer = setTimeout(() => {
+          feedbackToast.classList.remove("show");
+        }, 1450);
+      }
+
+      /**
+       * Spawns sparkling stars & trophy particles around a given screen point.
+       */
+      function spawnSparkles(x, y, count) {
+        const symbols = ["⭐", "✨", "🌟", "🏆"];
+        const total = count || 10;
+
+        for (let i = 0; i < total; i++) {
+          const p = document.createElement("span");
+          p.className = "particle";
+          p.textContent = symbols[i % symbols.length];
+
+          const angle = (Math.PI * 2 * i) / total + (Math.random() * 0.4 - 0.2);
+          const dist = 48 + Math.random() * 68;
+          const tx = Math.cos(angle) * dist + "px";
+          const ty = Math.sin(angle) * dist - 18 + "px";
+          const rot = Math.round(Math.random() * 240 - 120) + "deg";
+
+          p.style.left = x + "px";
+          p.style.top = y + "px";
+          p.style.setProperty("--tx", tx);
+          p.style.setProperty("--ty", ty);
+          p.style.setProperty("--rot", rot);
+
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 900);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         6. GAME INITIALIZATION & RESET
+         ----------------------------------------------------------------------- */
+      function initGame() {
+        state.score = 0;
+        state.matchedCount = 0;
+        state.matchedParts.clear();
+        state.selectedWordId = null;
+
+        updateHUD();
+
+        // Reset all 10 drop zones & SVG pointer lines
+        dropZones.forEach((zone) => {
+          const partId = zone.dataset.part;
+          zone.classList.remove("matched", "wrong", "is-over");
+          zone.innerHTML = '<span class="dz-placeholder">?</span>';
+
+          const leader = document.getElementById("leader-" + partId);
+          if (leader) {
+            leader.classList.remove("matched", "active-hover");
+          }
+        });
+
+        // Shuffle & render all 10 vocabulary word cards
+        renderWordBank();
+      }
+
+      function renderWordBank() {
+        wordBankEl.innerHTML = "";
+        const shuffled = shuffleArray(BODY_PARTS);
+
+        shuffled.forEach((item) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "word-card " + item.theme;
+          card.dataset.word = item.id;
+          card.dataset.label = item.label;
+          card.textContent = item.label;
+          card.setAttribute("aria-label", "Kartu kata " + item.label);
+
+          // Unified Pointer Events for Mouse & Touch Drag-and-Drop
+          card.addEventListener("pointerdown", handleCardPointerDown);
+          wordBankEl.appendChild(card);
+        });
+      }
+
+      function updateHUD() {
+        scoreValueEl.textContent = state.score;
+        progressTextEl.textContent = state.matchedCount + "/" + BODY_PARTS.length;
+        const pct = (state.matchedCount / BODY_PARTS.length) * 100;
+        progressFillEl.style.width = pct + "%";
+      }
+
+      function clearWordSelection() {
+        state.selectedWordId = null;
+        wordBankEl.querySelectorAll(".word-card.selected").forEach((el) => {
+          el.classList.remove("selected");
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         7. UNIFIED MOUSE & TOUCH DRAG-AND-DROP ENGINE (POINTER EVENTS)
+         ----------------------------------------------------------------------- */
+      function handleCardPointerDown(e) {
+        const card = e.currentTarget;
+        if (card.classList.contains("used")) return;
+        if (e.button !== undefined && e.button !== 0) return; // Primary button only
+
+        e.preventDefault();
+        getAudioContext();
+        playPickSound();
+
+        const drag = state.drag;
+        drag.active = true;
+        drag.pointerId = e.pointerId;
+        drag.wordId = card.dataset.word;
+        drag.label = card.dataset.label;
+        drag.sourceEl = card;
+        drag.startX = e.clientX;
+        drag.startY = e.clientY;
+        drag.moved = false;
+        drag.hoveredZone = null;
+
+        // Capture pointer events globally for smooth tracking
+        window.addEventListener("pointermove", handlePointerMove, { passive: false });
+        window.addEventListener("pointerup", handlePointerUp);
+        window.addEventListener("pointercancel", handlePointerCancel);
+      }
+
+      function createDragGhost(sourceEl, x, y) {
+        const ghost = document.createElement("div");
+        ghost.className = sourceEl.className + " drag-ghost";
+        ghost.classList.remove("selected", "dragging-source");
+        ghost.textContent = sourceEl.dataset.label;
+        ghost.style.left = x + "px";
+        ghost.style.top = y + "px";
+        document.body.appendChild(ghost);
+        return ghost;
+      }
+
+      function findDropZoneAt(clientX, clientY) {
+        // Generous hit-test padding (+12px) for kid-friendly dropping
+        const pad = 12;
+        for (let i = 0; i < dropZones.length; i++) {
+          const zone = dropZones[i];
+          if (zone.classList.contains("matched")) continue;
+          const rect = zone.getBoundingClientRect();
+          if (
+            clientX >= rect.left - pad &&
+            clientX <= rect.right + pad &&
+            clientY >= rect.top - pad &&
+            clientY <= rect.bottom + pad
+          ) {
+            return zone;
+          }
+        }
+        return null;
+      }
+
+      function setHoveredZone(zone) {
+        if (state.drag.hoveredZone === zone) return;
+
+        if (state.drag.hoveredZone) {
+          state.drag.hoveredZone.classList.remove("is-over");
+          const prevLeader = document.getElementById("leader-" + state.drag.hoveredZone.dataset.part);
+          if (prevLeader) prevLeader.classList.remove("active-hover");
+        }
+
+        state.drag.hoveredZone = zone;
+
+        if (zone) {
+          zone.classList.add("is-over");
+          const nextLeader = document.getElementById("leader-" + zone.dataset.part);
+          if (nextLeader) nextLeader.classList.add("active-hover");
+        }
+      }
+
+      function handlePointerMove(e) {
+        const drag = state.drag;
+        if (!drag.active || e.pointerId !== drag.pointerId) return;
+
+        e.preventDefault();
+        const dx = e.clientX - drag.startX;
+        const dy = e.clientY - drag.startY;
+
+        if (!drag.moved && Math.hypot(dx, dy) > 6) {
+          drag.moved = true;
+          clearWordSelection();
+          drag.sourceEl.classList.add("dragging-source");
+          drag.ghostEl = createDragGhost(drag.sourceEl, e.clientX, e.clientY);
+        }
+
+        if (drag.moved && drag.ghostEl) {
+          drag.ghostEl.style.left = e.clientX + "px";
+          drag.ghostEl.style.top = e.clientY + "px";
+          const hitZone = findDropZoneAt(e.clientX, e.clientY);
+          setHoveredZone(hitZone);
+        }
+      }
+
+      function handlePointerUp(e) {
+        const drag = state.drag;
+        if (!drag.active || e.pointerId !== drag.pointerId) return;
+
+        cleanupPointerListeners();
+
+        if (drag.moved) {
+          const targetZone = findDropZoneAt(e.clientX, e.clientY);
+          if (drag.ghostEl) {
+            drag.ghostEl.remove();
+            drag.ghostEl = null;
+          }
+          if (drag.sourceEl) {
+            drag.sourceEl.classList.remove("dragging-source");
+          }
+          setHoveredZone(null);
+
+          if (targetZone) {
+            evaluateMatch(drag.wordId, drag.label, drag.sourceEl, targetZone);
+          }
+        } else {
+          // Tap-to-select fallback for effortless mobile/tablet play
+          toggleCardSelection(drag.sourceEl);
+        }
+
+        drag.active = false;
+        drag.pointerId = null;
+      }
+
+      function handlePointerCancel(e) {
+        const drag = state.drag;
+        if (!drag.active) return;
+
+        cleanupPointerListeners();
+        if (drag.ghostEl) {
+          drag.ghostEl.remove();
+          drag.ghostEl = null;
+        }
+        if (drag.sourceEl) {
+          drag.sourceEl.classList.remove("dragging-source");
+        }
+        setHoveredZone(null);
+        drag.active = false;
+        drag.pointerId = null;
+      }
+
+      function cleanupPointerListeners() {
+        window.removeEventListener("pointermove", handlePointerMove);
+        window.removeEventListener("pointerup", handlePointerUp);
+        window.removeEventListener("pointercancel", handlePointerCancel);
+      }
+
+      function toggleCardSelection(cardEl) {
+        const wordId = cardEl.dataset.word;
+        if (state.selectedWordId === wordId) {
+          clearWordSelection();
+        } else {
+          clearWordSelection();
+          state.selectedWordId = wordId;
+          cardEl.classList.add("selected");
+        }
+      }
+
+      // Allow tapping a drop zone when a word card is selected
+      dropZones.forEach((zone) => {
+        zone.addEventListener("click", () => {
+          if (zone.classList.contains("matched")) return;
+          if (!state.selectedWordId) return;
+
+          const cardEl = wordBankEl.querySelector('.word-card[data-word="' + state.selectedWordId + '"]');
+          if (!cardEl || cardEl.classList.contains("used")) return;
+
+          evaluateMatch(cardEl.dataset.word, cardEl.dataset.label, cardEl, zone);
+          clearWordSelection();
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         8. ANSWER VALIDATION & FEEDBACK
+         ----------------------------------------------------------------------- */
+      function evaluateMatch(wordId, label, cardEl, zoneEl) {
+        const expectedPart = zoneEl.dataset.part;
+        if (state.matchedParts.has(expectedPart)) return;
+
+        const rect = zoneEl.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        if (wordId === expectedPart) {
+          // CORRECT ANSWER
+          state.matchedParts.add(expectedPart);
+          state.matchedCount += 1;
+          state.score += 10;
+
+          // Lock drop zone with gold trophy/star badge & matched word
+          zoneEl.classList.remove("wrong", "is-over");
+          zoneEl.classList.add("matched");
+          zoneEl.innerHTML = '<span class="dz-badge" aria-hidden="true">🏆</span><span>' + label + '</span>';
+
+          // Highlight SVG leader line in green
+          const leader = document.getElementById("leader-" + expectedPart);
+          if (leader) {
+            leader.classList.remove("active-hover");
+            leader.classList.add("matched");
+          }
+
+          // Disable used word card so it cannot be reused
+          cardEl.classList.add("used");
+          cardEl.classList.remove("selected");
+
+          // Update score & progress with pop animation
+          updateHUD();
+          scorePillEl.classList.remove("score-pop");
+          void scorePillEl.offsetWidth;
+          scorePillEl.classList.add("score-pop");
+
+          // Praise toast, sparkles, and celebratory sound
+          const praise = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
+          showFeedbackToast("success", "🏆", praise + " " + label + "!");
+          spawnSparkles(centerX, centerY, 12);
+          playCorrectSound();
+          speakPhrase(praise);
+
+          // Check if all 10 parts are completed
+          if (state.matchedCount === BODY_PARTS.length) {
+            setTimeout(showVictoryScreen, 1100);
+          }
+        } else {
+          // WRONG ANSWER (Do NOT reveal correct answer; return card to word bank)
+          zoneEl.classList.remove("wrong");
+          void zoneEl.offsetWidth;
+          zoneEl.classList.add("wrong");
+          zoneEl.innerHTML = '<span class="dz-badge" aria-hidden="true">❌</span><span>Try Again!</span>';
+
+          showFeedbackToast("error", "❌", "Try Again!");
+          playWrongSound();
+          speakPhrase("Try Again!");
+
+          // Restore drop zone placeholder after shake feedback
+          setTimeout(() => {
+            if (!zoneEl.classList.contains("matched")) {
+              zoneEl.classList.remove("wrong");
+              zoneEl.innerHTML = '<span class="dz-placeholder">?</span>';
+            }
+          }, 900);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         9. END SCREEN / VICTORY CELEBRATION
+         ----------------------------------------------------------------------- */
+      function showVictoryScreen() {
+        finalScoreEl.textContent = state.score;
+        finalCorrectEl.textContent = state.matchedCount + " / " + BODY_PARTS.length;
+        motivationTextEl.textContent =
+          "Luar biasa! Kamu sudah mengenal 10 bagian tubuh dalam Bahasa Inggris. Terus semangat belajar ya!";
+
+        showScreen(endScreen);
+        playVictoryFanfare();
+        speakPhrase("Amazing! Great Job!");
+
+        // Celebratory confetti bursts across the screen
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        spawnSparkles(w * 0.3, h * 0.35, 14);
+        setTimeout(() => spawnSparkles(w * 0.7, h * 0.35, 14), 220);
+        setTimeout(() => spawnSparkles(w * 0.5, h * 0.25, 16), 440);
+      }
+
+      /* -----------------------------------------------------------------------
+         10. BUTTON & MODAL EVENT HANDLERS
+         ----------------------------------------------------------------------- */
+      startBtn.addEventListener("click", () => {
+        getAudioContext();
+        playPickSound();
+        initGame();
+        showScreen(gameScreen);
+      });
+
+      restartBtn.addEventListener("click", () => {
+        playPickSound();
+        initGame();
+      });
+
+      playAgainBtn.addEventListener("click", () => {
+        playPickSound();
+        initGame();
+        showScreen(gameScreen);
+      });
+
+      homeBtn.addEventListener("click", () => {
+        playPickSound();
+        showScreen(startScreen);
+      });
+
+      soundToggleBtn.addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundToggleBtn.textContent = state.soundEnabled ? "🔊 Suara" : "🔇 Diam";
+        if (state.soundEnabled) {
+          getAudioContext();
+          playPickSound();
+        }
+      });
+
+      helpBtn.addEventListener("click", () => {
+        playPickSound();
+        helpModal.classList.add("open");
+      });
+
+      closeHelpBtn.addEventListener("click", () => {
+        playPickSound();
+        helpModal.classList.remove("open");
+      });
+
+      helpModal.addEventListener("click", (e) => {
+        if (e.target === helpModal) {
+          helpModal.classList.remove("open");
+        }
+      });
+
+      // Initialize once on load so state is ready
+      initGame();
+    })();
+  </script>
+</body>
+</html>
